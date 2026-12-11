@@ -1,0 +1,58 @@
+rules_version = '2';
+// Paste this into Firebase console → Firestore Database → Rules, then press Publish.
+// No email addresses live here or anywhere in the website's files. Who may see or change the live auction is kept in the
+// database itself: one document per approved Google account at roles/<that account's user ID>, with a field
+//   role: "admin"   (can record sales, save XIIs and weights)   or   role: "viewer"   (can only see them).
+// Add those documents by hand in the Firebase console (README, "Approving accounts"). Nobody can create them from the website.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function roleOf() { return get(/databases/$(database)/documents/roles/$(request.auth.uid)).data.role; }
+    function isViewer() { return signedIn() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)) && roleOf() in ['viewer', 'admin']; }
+    function isAdmin() { return signedIn() && exists(/databases/$(database)/documents/roles/$(request.auth.uid)) && roleOf() == 'admin'; }
+    function teamOk(t) { return t in ['CSK', 'DC', 'GT', 'KKR', 'LSG', 'MI', 'PBKS', 'RR', 'RCB', 'SRH']; }
+
+    // each account can read only its own role, so the website can tell what to show; nobody can write roles from the website
+    match /roles/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    // sales: only player, team, price and time are allowed, nothing that identifies who saved them
+    match /auctions/{room}/sales/{saleId} {
+      allow read: if isViewer();
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && saleId.size() <= 40
+        && request.resource.data.keys().hasOnly(['player', 'team', 'price', 'at'])
+        && request.resource.data.player is string && request.resource.data.player.size() > 0 && request.resource.data.player.size() <= 60
+        && teamOk(request.resource.data.team)
+        && request.resource.data.price is number && request.resource.data.price >= 0.2 && request.resource.data.price <= 50
+        && request.resource.data.at is string && request.resource.data.at.size() <= 40;
+    }
+
+    // rating weights
+    match /auctions/{room}/meta/settings {
+      allow read: if isViewer();
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['weights', 'at'])
+        && request.resource.data.weights is map && request.resource.data.weights.size() <= 30
+        && request.resource.data.at is string && request.resource.data.at.size() <= 40;
+    }
+
+    // XIIs picked on the Team analysis page: { teams: { CSK: { players: [...], at }, ... } }
+    match /auctions/{room}/meta/lineups {
+      allow read: if isViewer();
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin()
+        && request.resource.data.keys().hasOnly(['teams'])
+        && request.resource.data.teams is map && request.resource.data.teams.size() <= 10;
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://*.firebaseapp.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team analysis · IPL 2027 Auction Lab</title>
+<link rel="stylesheet" href="assets/style.css?v=20261211c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8382f'/%3E%3Cpath d='M6 12c6 3 14 3 20 0M6 20c6-3 14-3 20 0' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+</head>
+<body data-page="team.html">
+<main>
+
+<div class="chips" id="team-chips"></div>
+<section class="card" id="thead"></section>
+<section class="facts" id="facts"></section>
+<section class="card" id="xi-card">
+  <div class="wg-h"><h3 style="margin:0">Playing XII (11 + impact player)</h3><span id="xi-count" class="pill"></span></div>
+  <p class="sub small" style="margin:4px 0 10px">The rating is built from these 12: the 7 who face most balls give the batting numbers, the 6 who bowl most the bowling. Change them to see the effect: drag a player between the lists, or tap one player and then another to swap them. ✈ overseas (4 at most), ★ captain, <span class="tag">new</span> bought in this auction. The small tag on each XII player says whether he counts in the batting numbers, the bowling numbers or both, so swapping someone who counts in neither changes little.</p>
+  <div id="xi-bar"></div>
+  <div class="xi-ed">
+    <div><div class="xi-h">Playing 12</div><div class="xi-list" id="xi-list" data-zone="xii"></div></div>
+    <div><div class="xi-h">Bench (rest of the squad)</div><div class="xi-list" id="bench-list" data-zone="bench"></div></div>
+  </div>
+  <p class="msg" id="xi-msg" hidden></p>
+</section>
+<section class="grid2">
+  <div class="card"><h3>Combination check</h3><div id="combo"></div></div>
+  <div class="card"><h3>IPL performance</h3><div class="chart" id="perf-chart" style="min-height:150px"></div><div id="perf-facts" class="facts" style="margin-top:10px"></div></div>
+</section>
+<section class="card"><h3>Each rating component against the league median</h3><p class="sub small">Bars past the black tick are better than the typical team. Hover for rank and weight.</p><div class="chart" id="comp-chart"></div></section>
+<section class="card">
+  <h3>Best buys still available</h3>
+  <div id="buy-gaps" class="gaps"></div>
+  <p class="sub small" id="buys-sub"></p>
+  <div class="controls"><label for="buy-sort">Order</label><select id="buy-sort" class="sel"><option value="gap">Fixes the gaps first</option><option value="gain">Biggest team gain</option></select><label for="role">Show</label><select id="role" class="sel"><option value="">Any role</option><option value="bat">Batters</option><option value="pace">Pace bowlers</option><option value="spin">Spinners</option><option value="wk">Wicketkeepers</option><option value="left">Left-handed batters</option><option value="india">Indian players</option></select>
+  <label><input type="checkbox" id="afford"> Only if the top of his likely price fits</label><label><input type="checkbox" id="bench"> Include players who would not change the rating</label></div>
+  <div class="tablewrap"><table id="buys"><thead><tr><th>Player</th><th>Profile</th><th class="n">Rating</th><th>Fixes</th><th class="n">Gap score</th><th class="n">Team gain</th><th class="n">Rating after</th><th>In place of</th><th class="n">Likely ₹cr</th><th>Note</th></tr></thead><tbody></tbody></table></div>
+</section>
+<section class="card">
+  <h3>Full squad</h3>
+  <div class="tablewrap"><table id="squad"><thead><tr><th>Player</th><th>XII</th><th>Bats</th><th>Bowls</th><th class="n">Rating</th><th class="n">Bat idx</th><th class="n">Bowl idx</th><th class="n">Bought ₹cr</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+</main>
+<footer>Ratings from Cricsheet ball-by-ball data (men's T20s to 4 Dec 2026). Sales are kept in this browser, or shared live when Firebase is set up. <a href="about.html">How it works</a></footer>
+<script src="assets/d3.min.js?v=20261211c"></script>
+<script src="assets/data.js?v=20261211c"></script>
+<script src="assets/js/engine.js?v=20261211c"></script>
+<script src="assets/js/config.js?v=20261211c"></script>
+<script src="assets/js/store.js?v=20261211c"></script>
+<script src="assets/js/ui.js?v=20261211c"></script>
+<script src="assets/js/team.js?v=20261211c"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://*.firebaseapp.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auction room · IPL 2027 Auction Lab</title>
+<link rel="stylesheet" href="assets/style.css?v=20261211c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8382f'/%3E%3Cpath d='M6 12c6 3 14 3 20 0M6 20c6-3 14-3 20 0' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+</head>
+<body data-page="auction.html">
+<main>
+
+<section>
+  <h1>Auction room</h1>
+  <p class="sub">Record each sale as it happens. Every page updates at once: in this browser's other tabs, and on every approved account's screen when live sharing is set up. Pick a set as it comes up, or search any player; <b>Sell</b> fills in the form.</p>
+</section>
+<div class="row">
+  <div class="side" style="display:flex; flex-direction:column; gap:20px">
+    <div class="card" id="live-card"></div>
+    <div class="card">
+      <h3><span class="step">1</span>Record a sale</h3>
+      <div class="form">
+        <label>Player<input id="sale-player" class="txt" list="pl-options" placeholder="Start typing a name" autocomplete="off"></label>
+        <datalist id="pl-options"></datalist>
+        <div id="sale-info" class="small muted"></div>
+        <label>Team<select id="sale-team" class="sel"><option value="">Choose team</option></select></label>
+        <label>Price, ₹ crore<input id="sale-price" class="txt" type="number" min="0.3" step="0.05" placeholder="e.g. 4.2"></label>
+        <button id="sale-save" class="btn" type="button">Save sale</button>
+      </div>
+      <p class="msg" id="sale-msg" hidden></p>
+    </div>
+    <div class="card">
+      <h3>Live ratings</h3>
+      <div class="chart" id="mini-chart" style="min-height:120px"></div>
+    </div>
+    <div class="card">
+      <h3>Latest sales</h3>
+      <div class="controls"><button id="exp" class="btn ghost" type="button">Export CSV</button><label class="btn ghost" style="cursor:pointer">Import CSV<input id="imp" type="file" accept=".csv,text/csv" hidden></label><button id="clr" class="btn ghost" type="button">Clear all</button></div>
+      <div class="tablewrap" style="max-height: 360px; overflow-y: auto"><table id="sales-table"><thead><tr><th>Player</th><th>To</th><th class="n">₹ cr</th><th></th></tr></thead><tbody></tbody></table></div>
+    </div>
+  </div>
+  <div class="grow card">
+    <h3><span class="step">2</span>Auction board, set by set</h3>
+    <div class="chips" id="set-chips"></div>
+    <div class="controls">
+      <input id="search" class="txt wide" type="search" placeholder="Search players, countries or roles">
+      <select id="status" class="sel"><option value="unsold">Not sold yet</option><option value="">All players</option><option value="sold">Sold</option></select>
+      <select id="sort" class="sel"><option value="order">Auction order</option><option value="rating">Highest rating</option><option value="gain">Biggest team gain</option></select>
+    </div>
+    <div class="tablewrap" style="max-height: 760px; overflow-y: auto">
+      <table id="board"><thead><tr><th class="n">#</th><th>Player</th><th>Profile</th><th class="n">Rating</th><th class="n">Base ₹cr</th><th class="n">Likely ₹cr</th><th>Best fit</th><th>Status</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</div>
+
+</main>
+<footer>Ratings from Cricsheet ball-by-ball data (men's T20s to 4 Dec 2026). Sales are kept in this browser, or shared live when Firebase is set up. <a href="about.html">How it works</a></footer>
+<script src="assets/d3.min.js?v=20261211c"></script>
+<script src="assets/data.js?v=20261211c"></script>
+<script src="assets/js/engine.js?v=20261211c"></script>
+<script src="assets/js/config.js?v=20261211c"></script>
+<script src="assets/js/store.js?v=20261211c"></script>
+<script src="assets/js/ui.js?v=20261211c"></script>
+<script src="assets/js/auction.js?v=20261211c"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com https://*.firebaseapp.com; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://apis.google.com; frame-src https://*.firebaseapp.com https://*.web.app https://accounts.google.com https://apis.google.com; img-src 'self' data: blob: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'none'; worker-src 'none'; manifest-src 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works · IPL 2027 Auction Lab</title>
+<link rel="stylesheet" href="assets/style.css?v=20261211c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23c8382f'/%3E%3Cpath d='M6 12c6 3 14 3 20 0M6 20c6-3 14-3 20 0' stroke='%23fff' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+</head>
+<body data-page="about.html">
+<main>
+
+<section>
+  <h1>How it works</h1>
+  <p class="sub">The ratings follow the Team ratings Sheet method. The weights below are the Sheet's defaults; the current ones, and a way to change them, are on the <a href="weights.html">Weights</a> page.</p>
+</section>
+<section class="card">
+  <h3>Team rating</h3>
+  <ul>
+    <li><b>Squad batting (51):</b> strike rate 8, boundary % 6, powerplay scoring 8, powerplay wickets kept 7, middle-overs scoring 7, middle-overs wickets kept 6, finishing (death scoring) 9.</li>
+    <li><b>Squad bowling (40):</b> dot balls 8, powerplay wickets 6, death economy 6, death dot balls 3, wickets per match 5, bowling average 7, economy 5.</li>
+    <li><b>IPL record 2024–26 (23):</b> win % 8, run difference per over 8, close games won 7 (won by 12 runs or fewer, chases with 6 balls or fewer left, ties). 2026 counts 50%, 2025 30%, 2024 20%. It counts in proportion to how much of last season's side is still there; the weight it loses moves to the squad parts.</li>
+    <li><b>Side kept together (10):</b> share of 2026 balls faced and bowled by players still in the squad.</li>
+    <li>Each component is 50 + 15 × how far the team is from the 10-team average in standard deviations, flipped where lower is better. So one team's buy moves the others by a little too.</li>
+  </ul>
+</section>
+<section class="card">
+  <h3>Squad numbers</h3>
+  <ul>
+    <li>Each team's 12 most-used retained players (4 overseas at most): the 7 who face most balls give the batting numbers, the 6 who bowl most the bowling.</li>
+    <li>Each player's record is IPL 2024–26 adjusted for venue, plus every other T20 since Dec 2023 (internationals, leagues, SMAT) converted to IPL scoring levels. Weaker competitions are shrunk toward average, India counts most (subcontinent 83%, elsewhere 67%) and recent matches more (half-life 18 months). Other leagues' bowling counts at a quarter; international bowling and all batting in full.</li>
+    <li>Each player is topped up with 60 balls at the league average, so short records count less.</li>
+  </ul>
+</section>
+<section class="card">
+  <h3>Auction buys and best buys</h3>
+  <ul>
+    <li>You can pick a team's XII yourself on its Team analysis page. A saved XII replaces the automatic one in every rating; players the team buys after you save it are still tried in by the rule below.</li>
+    <li>A buy joins the XII only if it makes the team better: a batter in place of a weaker batter, a bowler in place of a weaker bowler (by batting or bowling index), or across types in place of the weakest specialist. Captains always play, the XII keeps at least 6 genuine bowlers and 4 overseas at most. Otherwise he is a squad player; a team's own 2026 player still raises its side-kept score from the bench.</li>
+    <li>Best buys list players a team can fit: a squad slot, an overseas slot if needed, and purse for the low end of his likely price after keeping ₹0.3 crore for each other open slot.</li>
+    <li>Team ratings use the same evidence as the player ratings: each player's batting and bowling numbers (strike rate, boundaries, scoring and wickets by phase, dot balls, economy, wickets) are built from the same levels, carry-over, level gaps and evidence weights, in IPL terms, with IPL balls adjusted for venue. The automatic XII still follows who teams actually pick in the IPL.</li>
+    <li>Best buys are ordered to fix the weakest areas of the XII on screen (the 3 lowest rating components). A player only gets credit for a gap he fills himself, as one of the top 7 batters or the 6 main bowlers. While you edit an XII, the list is worked out for your edited XII.</li>
+    <li>Privacy: anyone with the link sees the ratings and analysis; the live auction (sales, saved XIIs and weights) is visible only to Google accounts the owner has approved, and only admins can change it. No email address is stored in the site or with any record, and signing out removes this browser's copy of the live auction.</li>
+    <li>Player ratings use the international-first method (10 Dec 2026). Every ball since 2024 is scored against the average player of its own competition (T20Is against all T20Is between full members that season, not just one series) (runs above average with a cost for each dismissal; for bowlers, runs saved plus a value for each wicket), then converted to IPL level: IPL and T20Is between full members count in full, a major-league performance (BBL, PSL, CPL, SA20, ILT20, Blast, MLC, BPL, LPL, Super Smash) keeps 75% and a domestic or minor one 50%, with a level gap measured on players who played both. IPL and T20I balls count as full evidence, major-league balls 0.6 and domestic balls 0.35 (last 12 months 1.5x), and thin records are pulled toward the average at the levels played, according to how noisy each skill is: a bowling record needs about 900 balls before it counts as half skill and half luck, a batting record about 270 (measured on 2024–26 data and checked by predicting IPL 2025 and 2026). Batting and bowling indexes rank players against IPL regulars (300+ IPL balls in 2024–26): 50 is a typical regular. The overall rating blends them 80/20 for batters and 20/80 for bowlers but never falls below the main skill; all-rounders are rated on their better skill.</li>
+  </ul>
+</section>
+<section class="card">
+  <h3>How far to trust it</h3>
+  <p>Rated with only earlier data, squad batting tracked how teams went on to score and concede in 2024–26 (0.58 rank correlation). Squad bowling, past results and continuity were within noise over 30 team-seasons. Treat ratings as squad strength today, not a forecast of the table. Uncapped players with short records can rank high on domestic form: treat them with more caution.</p>
+</section>
+<section class="card">
+  <h3>Your data</h3>
+  <p>Without live sharing set up, sales are saved in this browser (localStorage) and shared by every page and tab of this site in the same browser; they are not sent anywhere. With Firebase set up (see the README), sales are kept in your Firebase database: the Google accounts you approve see them update live, and only admin accounts can record or undo sales. The green <b>Live</b> dot in the menu shows which mode you are in. Use Export CSV in the auction room to back up sales either way.</p>
+</section>
+
+</main>
+<footer>Ratings from Cricsheet ball-by-ball data (men's T20s to 4 Dec 2026). Sales are kept in this browser, or shared live when Firebase is set up. <a href="about.html">How it works</a></footer>
+<script src="assets/d3.min.js?v=20261211c"></script>
+<script src="assets/data.js?v=20261211c"></script>
+<script src="assets/js/engine.js?v=20261211c"></script>
+<script src="assets/js/config.js?v=20261211c"></script>
+<script src="assets/js/store.js?v=20261211c"></script>
+<script src="assets/js/ui.js?v=20261211c"></script>
+<script src="assets/js/about.js?v=20261211c"></script>
+</body>
+</html>
